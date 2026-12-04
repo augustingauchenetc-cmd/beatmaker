@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEATMAKER AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d19;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;background:#101a2d;
+ border-bottom:1px solid #263957;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:12px;
+}
+.logo{font-size:23px;font-weight:bold;color:#54b9ff}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:#c6d5e9;text-decoration:none;font-size:14px}
+main{max-width:1100px;margin:auto;padding:25px}
+.hero{
+ padding:35px 20px;border-radius:20px;
+ background:linear-gradient(130deg,#142c50,#35205f);
+ margin-bottom:25px;
+}
+h1{font-size:34px;margin-bottom:10px}
+p{color:#b7c5d9;line-height:1.6}
+button{
+ background:#258dff;color:white;border:0;
+ padding:13px 18px;border-radius:10px;
+ font-weight:bold;cursor:pointer;
+}
+button:hover{background:#1768c3}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:16px;margin-top:20px;
+}
+.card{
+ background:#111c30;padding:22px;
+ border:1px solid #263957;border-radius:16px;
+}
+.card h3{margin-top:0}
+input,textarea,select{
+ width:100%;padding:13px;margin:9px 0 15px;
+ background:#080f1e;color:white;
+ border:1px solid #354969;border-radius:9px;
+}
+textarea{min-height:110px;resize:vertical}
+section{margin-bottom:30px}
+#result{
+ white-space:pre-wrap;background:#101a2d;
+ padding:15px;border-radius:10px;margin-top:15px;
+}
+footer{text-align:center;padding:25px;color:#8292a9}
+@media(max-width:600px){
+ h1{font-size:27px}
+ main{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🎵 BEATMAKER AI</div>
+<nav>
+<a href="#home">Accueil</a>
+<a href="#create">Créer</a>
+<a href="#lyrics">Paroles</a>
+<a href="#studio">Studio</a>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+<h1>Ta musique. Tes règles.</h1>
+<p>Bienvenue dans ton studio musical intelligent.
+Imagine, compose et donne vie à tes idées.</p>
+<button onclick="document.getElementById('create').scrollIntoView({behavior:'smooth'})">
+Créer ma musique
+</button>
+</section>
+
+<section id="create">
+<h2>🎧 Créer une chanson</h2>
+<div class="card">
+<label>Nom de ta chanson</label>
+<input id="songName" placeholder="Ex : Dans la nuit">
+<label>Style musical</label>
+<select id="genre">
+<option>Rap</option>
+<option>Drill</option>
+<option>Trap</option>
+<option>Pop</option>
+<option>Rock</option>
+<option>Électro</option>
+<option>Afro</option>
+</select>
+<label>Ambiance</label>
+<select id="mood">
+<option>Énergique</option>
+<option>Mélancolique</option>
+<option>Sombre</option>
+<option>Festive</option>
+<option>Motivante</option>
+</select>
+<label>Décris ta chanson</label>
+<textarea id="description" placeholder="Raconte l'histoire ou l'ambiance souhaitée..."></textarea>
+<button onclick="createSong()">Préparer mon morceau</button>
+</div>
+</section>
+
+<section id="lyrics">
+<h2>✍️ Générateur de paroles</h2>
+<div class="card">
+<label>Thème de la chanson</label>
+<input id="theme" placeholder="Ex : La réussite, l'amitié...">
+<label>Style</label>
+<select id="lyricStyle">
+<option>Rap</option><option>Drill</option>
+<option>Pop</option><option>Rock</option>
+</select>
+<button onclick="generateLyrics()">Préparer mes paroles</button>
+</div>
+</section>
+
+<section>
+<h2>🎹 Instrumentales</h2>
+<div class="card">
+<p>Prépare les caractéristiques de ton instrumental.</p>
+<select id="beatGenre">
+<option>Trap</option><option>Drill</option>
+<option>Rap mélodique</option><option>Électro</option>
+</select>
+<select id="tempo">
+<option>90 BPM</option><option>110 BPM</option>
+<option>130 BPM</option><option>150 BPM</option>
+</select>
+<button onclick="createBeat()">Préparer mon instrumental</button>
+</div>
+</section>
+
+<section id="studio">
+<h2>🎚️ Mon studio</h2>
+<div class="card">
+<p>Ton espace de création musicale.</p>
+<label>Nom du projet</label>
+<input id="projectName" placeholder="Mon nouveau projet">
+<label>Notes de production</label>
+<textarea id="notes" placeholder="Tes idées pour le morceau..."></textarea>
+<button onclick="saveProject()">Enregistrer mon projet</button>
+<div id="result">Bienvenue dans ton studio !</div>
+</div>
+</section>
+</main>
+
+<footer>BEATMAKER AI © 2026 — AI MUSIC STUDIO</footer>
+
+<script>
+function show(message){
+ document.getElementById("result").textContent=message;
+ document.getElementById("studio").scrollIntoView({behavior:"smooth"});
+}
+function createSong(){
+ let name=document.getElementById("songName").value;
+ let genre=document.getElementById("genre").value;
+ let mood=document.getElementById("mood").value;
+ let desc=document.getElementById("description").value;
+ show("Projet musical préparé !\nTitre : "+name+
+ "\nStyle : "+genre+"\nAmbiance : "+mood+
+ "\nDescription : "+desc+
+ "\n\nLa connexion au moteur de génération musicale sera ajoutée prochainement.");
+}
+function generateLyrics(){
+ let theme=document.getElementById("theme").value;
+ let style=document.getElementById("lyricStyle").value;
+ show("Demande de paroles préparée.\nThème : "+theme+
+ "\nStyle : "+style+
+ "\n\nLe générateur IA sera connecté dans une prochaine étape.");
+}
+function createBeat(){
+ let genre=document.getElementById("beatGenre").value;
+ let tempo=document.getElementById("tempo").value;
+ show("Instrumentale préparée.\nStyle : "+genre+
+ "\nTempo : "+tempo+
+ "\n\nLe moteur audio sera connecté prochainement.");
+}
+function saveProject(){
+ let name=document.getElementById("projectName").value;
+ let notes=document.getElementById("notes").value;
+ if(!name){alert("Donne un nom à ton projet.");return;}
+ localStorage.setItem("beatmaker_project",JSON.stringify({name,notes}));
+ show("Projet enregistré sur cet appareil : "+name);
+}
+</script>
+</body>
+</html>
